@@ -226,21 +226,8 @@ The system generates visualizations including:
 - Technical indicator overlays
 - Performance comparison charts
 
-View sample outputs in the `visualizations/` directory.
-
-
 
 ---
-
-## 📚 Resources & Documentation
-
-- [TensorFlow Documentation](https://www.tensorflow.org/guide)
-- [Scikit-Learn Guide](https://scikit-learn.org/stable/)
-- [Time Series Forecasting](https://www.kaggle.com/learn/time-series)
-- [Technical Analysis Indicators](https://www.investopedia.com/terms/t/technicalanalysis.asp)
-
----
-
 
 
 ## 🗺️ Future Enhancements
