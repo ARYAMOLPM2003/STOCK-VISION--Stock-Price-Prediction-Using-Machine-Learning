@@ -1,0 +1,248 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-3">
+  <div class="d-flex align-items-center justify-content-between">
+    <div>
+      <h3 class="mb-0"><span style="background:linear-gradient(90deg,#06b6d4,#7c3aed); -webkit-background-clip: text; color: transparent;">STOCK VISION</span> — Prediction</h3>
+      <small class="text-muted">Enter ticker, then press Predict.</small>
+    </div>
+    <div>
+        <select id="tickerInput" class="form-select" style="width:200px;">
+            <option value="AAPL">Apple (AAPL)</option>
+            <option value="TSLA">Tesla (TSLA)</option>
+            <option value="MSFT">Microsoft (MSFT)</option>
+            <option value="GOOGL">Google (GOOGL)</option>
+            <option value="AMZN">Amazon (AMZN)</option>
+            <option value="META">Meta/Facebook (META)</option>
+            <option value="SBUX">Starbucks(SBUX)</option>
+            <option value="DIS">Walt Disney Co(DIS)</option>
+            <option value="KO">Coca-Cola Co(KO)</option>
+            <option value="NFLX">Netflix(NFLX)</option>
+        </select>
+
+    </div>
+    <div>
+      <button id="predictBtn" class="btn btn-primary">Predict</button>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="row mt-3">
+    <div class="col-md-8">
+      <ul class="nav nav-tabs" id="tabs">
+        <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#overview">Overview</a></li>
+        <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#predictions">Predictions</a></li>
+        <!--<li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#history">History</a></li>-->
+        <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#news">News</a></li>
+      </ul>
+
+      <div class="tab-content mt-3">
+        <div class="tab-pane fade show active" id="overview">
+          <h5 id="companyName">Company info</h5>
+          <p id="companySummary">Summary will appear here after selecting a ticker.</p>
+          <canvas id="priceChart"></canvas>
+        </div>
+
+        <div class="tab-pane fade" id="predictions">
+          <div class="row">
+            <div class="col-md-6">
+              <div class="card p-3 mb-3">
+                <h6>Next Day Prediction</h6>
+                <p>Open: <strong id="predOpen">-</strong></p>
+                <p>Close: <strong id="predClose">-</strong></p>
+              </div>
+
+              <div class="card p-3">
+                <h6>Compare Yesterday's Closes</h6>
+                <table class="table table-sm table-bordered" id="compareTable">
+                  <thead class="table-light"><tr><th>Company</th><th>Yesterday Close</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="card p-3">
+                <h6>Next 7 Days (LSTM) — Predicted Open</h6>
+                <ol id="lstmList"></ol>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-pane fade" id="history">
+          <h6>Last 2 weeks</h6>
+          <table class="table table-sm table-striped table-bordered" id="historyTable">
+            <thead class="table-light"><tr><th>Date</th><th>Open</th><th>High</th><th>Low</th><th>Close</th><th>Volume</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="tab-pane fade" id="news">
+          <h6>Latest News & Sentiment</h6>
+          <div id="newsList"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card p-3 mb-3">
+        <h6>Controls</h6>
+        <div class="mb-2">
+          <label for="compareInput" class="form-label">Compare tickers (comma separated)</label>
+          <input id="compareInput" class="form-control" placeholder="AAPL,MSFT,TSLA" value="AAPL,MSFT,TSLA">
+        </div>
+        <button id="refreshBtn" class="btn btn-outline-secondary">Refresh Now</button>
+        <small class="d-block text-muted mt-2">Auto refresh interval (sec): <input id="intervalInput" type="number" value="15" style="width:60px"></small>
+      </div>
+
+      <div class="card p-3">
+        <h6>Quick tips</h6>
+        <ul>
+          <li>Models are for academic/demo purposes — always validate before trading.</li>
+          <li>LSTM uses past 60 days to forecast next 7 opens (not investment advice).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const tickerEl = document.getElementById('tickerInput');
+const predictBtn = document.getElementById('predictBtn');
+const compareEl = document.getElementById('compareInput');
+const intervalInput = document.getElementById('intervalInput');
+const refreshBtn = document.getElementById('refreshBtn');
+let autoTimer = null;
+
+function formatMoney(x) {
+  if (x === null || x === undefined) return '-';
+  return Number(x).toLocaleString(undefined, {minimumFractionDigits:2, maximumFractionDigits:2});
+}
+
+async function fetchPredict(ticker) {
+  const compare = compareEl.value.split(',').map(s => s.trim()).filter(Boolean);
+  try {
+    const res = await axios.post('/api/predict', { ticker, compare });
+    return res.data;
+  } catch (err) {
+    console.error(err);
+    alert('Error fetching prediction: ' + (err.response?.data?.error || err.message));
+  }
+}
+
+function renderHistory(hist){
+  const tbody = document.querySelector('#historyTable tbody');
+  tbody.innerHTML = '';
+  hist.forEach(r => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${r.date}</td><td>${formatMoney(r.open)}</td><td>${formatMoney(r.high)}</td><td>${formatMoney(r.low)}</td><td>${formatMoney(r.close)}</td><td>${r.volume}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+function renderCompare(rows){
+  const tbody = document.querySelector('#compareTable tbody');
+  tbody.innerHTML = '';
+  rows.forEach(r => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${r.company}</td><td>${r.yclose ? formatMoney(r.yclose) : '-'}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+function renderLstm(list){
+  const ol = document.getElementById('lstmList');
+  ol.innerHTML = '';
+  if (!list) { ol.innerHTML = '<li>Model not available.</li>'; return; }
+  list.forEach((v,i) => {
+    const li = document.createElement('li');
+    li.textContent = `Day ${i+1}: ${formatMoney(v)}`;
+    ol.appendChild(li);
+  });
+}
+
+function renderNews(items){
+  const root = document.getElementById('newsList');
+  root.innerHTML = '';
+  if (!items || items.length === 0) {
+    root.innerHTML = '<small class="text-muted">No news or NEWSAPI_KEY not provided.</small>';
+    return;
+  }
+  items.forEach(it => {
+    const s = it.sentiment;
+    const score = s ? s.compound : 0;
+    const badge = score > 0.05 ? 'badge bg-success' : (score < -0.05 ? 'badge bg-danger' : 'badge bg-secondary');
+    const d = document.createElement('div');
+    d.className = 'mb-2 p-2 border rounded';
+    d.innerHTML = `<a href="${it.url}" target="_blank"><b>${it.title}</b></a>
+      <p>${it.description || ''}</p>
+      <small>${new Date(it.publishedAt).toLocaleString()} <span class="${badge} ms-2">${score.toFixed(2)}</span></small>`;
+    root.appendChild(d);
+  });
+}
+
+let priceChart = null;
+async function renderChart(hist){
+  const labels = hist.map(r => r.date);
+  const closes = hist.map(r => r.close);
+  const ctx = document.getElementById('priceChart');
+  if (priceChart) priceChart.destroy();
+  priceChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [{label:'Close', data: closes, tension:0.2}]
+    },
+    options: { plugins: { legend: { display: false } } }
+  });
+}
+
+async function loadCompanyInfo(ticker){
+  try {
+    const res = await axios.get('/api/companies/info', { params: { ticker } });
+    const info = res.data;
+    document.getElementById('companyName').textContent = info.longName || ticker;
+    document.getElementById('companySummary').textContent = info.summary || 'No summary available.';
+  } catch {
+    document.getElementById('companyName').textContent = ticker;
+    document.getElementById('companySummary').textContent = 'Company info not available.';
+  }
+}
+
+async function updateOnce(){
+  const ticker = tickerEl.value.trim();
+  if (!ticker) return;
+  loadCompanyInfo(ticker);
+  const data = await fetchPredict(ticker);
+  if (!data) return;
+  document.getElementById('predOpen').textContent = formatMoney(data.pred_next_open);
+  document.getElementById('predClose').textContent = formatMoney(data.pred_next_close);
+  renderLstm(data.lstm_7_open);
+  renderHistory(data.history);
+  renderCompare(data.compare || []);
+  renderNews(data.news || []);
+  await renderChart(data.history);
+}
+
+predictBtn.addEventListener('click', async () => {
+  await updateOnce();
+  // (Re)start interval
+  restartAuto();
+});
+
+refreshBtn.addEventListener('click', updateOnce);
+
+function restartAuto(){
+  if (autoTimer) clearInterval(autoTimer);
+  const sec = parseInt(intervalInput.value) || 15;
+  autoTimer = setInterval(() => {
+    updateOnce();
+  }, sec*1000);
+}
+
+restartAuto(); // start on page load
+updateOnce(); // immediate load
+</script>
+{% endblock %}

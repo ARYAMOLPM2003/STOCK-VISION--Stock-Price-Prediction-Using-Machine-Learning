@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="p-4 rounded-3" id="hero">
+  <div class="row align-items-center">
+    <div class="col-md-7">
+      <h1 class="display-5 fw-bold" id="colorful-title">
+        <span style="background:linear-gradient(90deg,#3b82f6,#a78bfa,#fb7185); -webkit-background-clip: text; color: transparent;">
+          STOCK VISION
+        </span>
+      </h1>
+      <p class="lead">Feels like a smart assistant for traders. Predicts next-day start & close prices and a 7-day start forecast using Random Forest & LSTM.</p>
+      <p>Use the prediction page to enter a ticker and get model output, historical tables and related news with sentiment.</p>
+      <a class="btn btn-lg btn-primary" href="/predict_page">Start Prediction</a>
+      <div class="form-check form-switch mt-3">
+        <input class="form-check-input" type="checkbox" id="modeToggle">
+        <label class="form-check-label" for="modeToggle" id="modeLabel">Dark mode</label>
+      </div>
+    </div>
+
+    <div class="col-md-5">
+      <canvas id="homeChart" height="200"></canvas>
+    </div>
+  </div>
+</div>
+
+<script>
+  // sample dummy chart showing market sentiment / price as example
+  const ctx = document.getElementById('homeChart');
+  const ch = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: ['-6','-5','-4','-3','-2','-1','Today'],
+      datasets: [{
+        label: 'Example Index',
+        data: [4100, 4150, 4120, 4170, 4200, 4180, 4210],
+        tension: 0.3,
+        fill: false
+      }]
+    },
+    options: {
+      plugins: { legend: { display: false } }
+    }
+  });
+
+  // dark mode toggle
+  const toggle = document.getElementById('modeToggle');
+  const body = document.body;
+  toggle.addEventListener('change', (e) => {
+    if (e.target.checked) {
+      body.classList.remove('bg-light');
+      body.classList.add('bg-dark','text-white');
+      document.getElementById('hero').classList.add('bg-black','text-white');
+    } else {
+      body.classList.remove('bg-dark','text-white');
+      body.classList.add('bg-light');
+      document.getElementById('hero').classList.remove('bg-black','text-white');
+    }
+  });
+</script>
+{% endblock %}

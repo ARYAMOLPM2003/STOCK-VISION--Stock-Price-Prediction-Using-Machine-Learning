@@ -1,0 +1,13 @@
+/* styles.css */
+body.bg-dark {
+  background-color: #0b1020 !important;
+  color: #e6eef8;
+}
+#hero {
+  background: linear-gradient(135deg, rgba(99,102,241,0.06), rgba(34,197,94,0.04));
+  border-radius: .75rem;
+}
+.site-title { font-weight: 700; letter-spacing: 0.4px; }
+.card { border-radius: .6rem; }
+.table-bordered td, .table-bordered th { border: 1px solid rgba(0,0,0,0.08); }
+.table thead { background: linear-gradient(90deg,#f8fafc,#eef2ff); }

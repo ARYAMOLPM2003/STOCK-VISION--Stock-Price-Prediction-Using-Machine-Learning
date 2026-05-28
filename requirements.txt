@@ -1,0 +1,15 @@
+Flask
+flask_cors
+yfinance
+pandas
+numpy
+scikit-learn
+joblib
+matplotlib
+tensorflow
+keras
+nltk
+vaderSentiment
+requests
+python-dotenv
+gunicorn
