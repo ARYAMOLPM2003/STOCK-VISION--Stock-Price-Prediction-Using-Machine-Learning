@@ -252,11 +252,6 @@ pytest tests/test_models.py -v
 pytest --cov=src tests/
 ```
 
----
-
-## 🚨 Disclaimer
-
-⚠️ **Important**: This project is for educational and research purposes only. Stock market predictions involve significant risks. Always consult with financial advisors before making investment decisions. Past performance does not guarantee future results.
 
 ---
 
@@ -271,33 +266,7 @@ The system generates visualizations including:
 
 View sample outputs in the `visualizations/` directory.
 
----
 
-## 🤝 Contributing
-
-Contributions are welcome! Please follow these steps:
-
-1. **Fork** the repository
-2. **Create** a feature branch (`git checkout -b feature/AmazingFeature`)
-3. **Commit** changes (`git commit -m 'Add AmazingFeature'`)
-4. **Push** to branch (`git push origin feature/AmazingFeature`)
-5. **Open** a Pull Request
-
-### Development Guidelines
-- Follow PEP 8 style guide
-- Add unit tests for new features
-- Update documentation
-- Ensure all tests pass before submitting PR
-
----
-
-## 🐛 Reporting Issues
-
-Found a bug? Please open an issue with:
-- Clear description of the problem
-- Steps to reproduce
-- Expected vs actual behavior
-- System information (Python version, OS, etc.)
 
 ---
 
@@ -310,11 +279,6 @@ Found a bug? Please open an issue with:
 
 ---
 
-## 📝 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
 
 ## 👨‍💻 Author
 
@@ -323,14 +287,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - Project: [STOCK-VISION](https://github.com/ARYAMOLPM2003/STOCK-VISION--Stock-Price-Prediction-Using-Machine-Learning)
 
 ---
-
-## ⭐ Support
-
-If you found this project helpful, please consider:
-- ⭐ Starring the repository
-- 🔗 Sharing with others
-- 💬 Providing feedback and suggestions
-- 🐛 Reporting bugs and issues
 
 ---
 
@@ -346,14 +302,5 @@ If you found this project helpful, please consider:
 
 ---
 
-## 📧 Contact & Support
 
-For questions, suggestions, or collaboration:
-- Open an issue on GitHub
-- Check existing discussions
-- Review documentation first
-
----
-
-**Last Updated**: May 2026 | **Version**: 1.0.0
 
