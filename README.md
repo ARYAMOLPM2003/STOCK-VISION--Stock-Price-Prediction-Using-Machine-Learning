@@ -8,7 +8,7 @@
 
 **An advanced machine learning system for predicting stock market prices with high accuracy**
 
-[Features](#features) • [Installation](#installation) • [Usage](#usage) • [Model Details](#model-details) • [Contributing](#contributing)
+
 
 </div>
 
@@ -46,7 +46,7 @@ STOCK-VISION is a comprehensive machine learning project designed to predict sto
 
 ---
 
-## 📋 Prerequisites
+## 📋 Software and Hardware Requirements
 
 - Python 3.8 or higher
 - pip or conda package manager
@@ -213,43 +213,6 @@ ARIMA:         RMSE: 4.23, MAE: 3.01, R²: 0.812
 - **Alpha Vantage**: Comprehensive financial data API
 - **IEX Cloud**: Enterprise-grade market data
 
----
-
-## ⚙️ Configuration
-
-Edit `config.yaml` for customization:
-
-```yaml
-model:
-  type: lstm
-  epochs: 50
-  batch_size: 32
-  validation_split: 0.2
-
-data:
-  symbols: ['AAPL', 'GOOGL', 'MSFT']
-  lookback_period: 60
-  prediction_horizon: 30
-
-preprocessing:
-  normalization: 'minmax'
-  handle_missing: 'forward_fill'
-```
-
----
-
-## 🧪 Testing
-
-```bash
-# Run all tests
-pytest tests/
-
-# Run specific test suite
-pytest tests/test_models.py -v
-
-# With coverage report
-pytest --cov=src tests/
-```
 
 
 ---
@@ -279,17 +242,8 @@ View sample outputs in the `visualizations/` directory.
 ---
 
 
-## 👨‍💻 Author
 
-**ARYAMOL PM**
-- GitHub: [@ARYAMOLPM2003](https://github.com/ARYAMOLPM2003)
-- Project: [STOCK-VISION](https://github.com/ARYAMOLPM2003/STOCK-VISION--Stock-Price-Prediction-Using-Machine-Learning)
-
----
-
----
-
-## 🗺️ Roadmap
+## 🗺️ Future Enhancements
 
 - [ ] Add sentiment analysis from financial news
 - [ ] Implement ensemble models
