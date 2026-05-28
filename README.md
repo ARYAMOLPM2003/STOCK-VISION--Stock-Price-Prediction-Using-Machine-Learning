@@ -4,8 +4,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.8%2B-blue?style=flat-square&logo=python)
 ![Machine Learning](https://img.shields.io/badge/ML-TensorFlow%20%7C%20Scikit--Learn-orange?style=flat-square)
-![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
-![Status](https://img.shields.io/badge/Status-Active-brightgreen?style=flat-square)
+
 
 **An advanced machine learning system for predicting stock market prices with high accuracy**
 
